@@ -1,0 +1,64 @@
+# Official starter data and research captures
+/data/
+/smoke-tools/
+/sources/
+train.csv
+test.csv
+sample_submission.csv
+petfinder-adoption-prediction/
+petfinder-pawpularity-score/
+/petfinder-ai-fur-good/
+
+# Dependencies and build output
+node_modules/
+/app/dist/
+dist/
+build/
+.vite/
+coverage/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archives and temporary intermediates
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.npz
+*.npy
+*.parquet
+*.pkl
+*.pickle
+*.tmp
+*.log
+tmp/
+/submission/media/frames/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+.kaggle/
+credentials.json
+*.local
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

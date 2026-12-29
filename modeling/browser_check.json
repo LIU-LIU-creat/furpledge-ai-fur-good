@@ -1,0 +1,29 @@
+{
+ "pageLoadMs": 1027,
+ "onnxRequestedAtStart": false,
+ "longstay": {
+  "maxRiskErr": 1.1102230246251565e-16,
+  "maxWaitErr": 7.105427357601002e-15,
+  "maxFeatureErr": 0,
+  "msPerPrediction": 0.010799999997019768
+ },
+ "photoLoadMs": 476.20000000298023,
+ "photo": {
+  "pngMaxErr": 0.0000016093254089355469,
+  "pngHashesIdentical": true,
+  "jpegMaxErr": 0.0000016093254089355469,
+  "jpegIdenticalHashes": "6/6",
+  "ms": [
+   18,
+   16,
+   13,
+   13,
+   12,
+   10
+  ]
+ },
+ "heuristicMentions": false,
+ "errors": [],
+ "failed": [],
+ "external": []
+}
