@@ -92,7 +92,7 @@ Excluded: payment processing fees, domain registration, human moderation, and fu
 - No scraping or querying of PetFinder.my's live website, app or APIs; only official starter data and synthetic data were used. Demo photos are CC0; raw datasets are not distributed.
 - This is a competition entry, not an official PetFinder.my service.
 
-**Live Demo:** [LIVE_DEMO_URL]  
-**GitHub:** [GITHUB_REPO_URL]  
-**Public Kaggle Notebook:** [KAGGLE_NOTEBOOK_URL]  
+**Live Demo:** https://liu-liu-creat.github.io/furpledge-ai-fur-good/  
+**GitHub:** https://github.com/LIU-LIU-creat/furpledge-ai-fur-good  
+**Public Kaggle Notebook:** https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model  
 **YouTube video:** [YOUTUBE_VIDEO_URL]

@@ -6,14 +6,16 @@
 - 另一节点：Kaggle 接口中的 `kernelsPublishingDisabledDeadline` 为 **2027-02-22 07:59（北京时间）**，含义待在竞赛页面确认。建议尽早发布 Notebook。
 - 每队最多 5 人，每队只能提交 **1 份**作品。只有正式提交的 Writeup 才会参评，草稿不参评。
 
-填写链接后，可在下表统一记录：
+项目链接（2026-12-30 北京时间更新）：
 
 | 项目 | 最终链接 |
 |---|---|
-| Live Demo（`[LIVE_DEMO_URL]`） | 待填写 |
-| GitHub（`[GITHUB_REPO_URL]`） | 待填写 |
-| Public Kaggle Notebook（`[KAGGLE_NOTEBOOK_URL]`） | 待填写 |
+| Live Demo | https://liu-liu-creat.github.io/furpledge-ai-fur-good/ |
+| GitHub | https://github.com/LIU-LIU-creat/furpledge-ai-fur-good |
+| Public Kaggle Notebook | https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model |
 | YouTube（`[YOUTUBE_VIDEO_URL]`） | 待填写 |
+
+已确认 GitHub 仓库、Live Demo 首页及照片模型可匿名访问（HTTP 200）。Kaggle Notebook 当前匿名访问返回 HTTP 404，提交前仍需确认其已设为公开。
 
 ## 1. 账号与 Persona 身份验证
 
@@ -24,17 +26,17 @@
 
 ## 2. GitHub 公开仓库
 
-- [ ] 使用用户自己的 GitHub 账号创建公开仓库，推送前端、训练代码、Notebook、可发布的模型权重和文档。
+- [x] 使用用户自己的 GitHub 账号创建公开仓库，推送前端、训练代码、Notebook、可发布的模型权重和文档。
 - [ ] 确认根目录包含 **MIT** `LICENSE`；为文档补充明确的 **CC BY 4.0** 声明或许可文件。
 - [ ] 发布前检查所有待推送文件、提交历史和 Notebook 输出：不含 API Key、密码、手机号、身份证件或其他个人信息。
-- [ ] 不上传、不提供下载原始竞赛数据集。确认 `data/`、`node_modules/`、环境文件等未被纳入仓库。
-- [ ] 保留 `app/public/samples/CREDITS.md` 中的 CC0 照片来源。
+- [x] 不上传、不提供下载原始竞赛数据集。确认 `data/`、`node_modules/`、环境文件等未被纳入仓库。
+- [x] 保留 `app/public/samples/CREDITS.md` 中的 CC0 照片来源。
 - [ ] 按 README 在干净环境中执行 `cd app && npm install && npm run build`，确认可复现。
 - [ ] 用无痕窗口打开仓库，确认未登录访客也能查看。
 
 ## 3. 在线 Demo 部署
 
-- [ ] 部署到 Cloudflare Pages 或 GitHub Pages。Cloudflare Pages：构建命令 `npm run build`，输出目录 `dist`，根目录 `app`。GitHub Pages：发布 `app/dist`。
+- [x] 部署到 Cloudflare Pages 或 GitHub Pages。Cloudflare Pages：构建命令 `npm run build`，输出目录 `dist`，根目录 `app`。GitHub Pages：发布 `app/dist`。
 - [ ] 用无痕窗口和手机打开线上链接，确认评委无需登录即可访问。
 - [ ] 现场上传一张新照片，确认浏览器端 ONNX 推理、通过后触发模拟赞助，重复上传被拦截。
 - [ ] 在线上新增一只宠物，确认长期滞留风险和分配实时更新；检查五个页面、三语文案、账本校验和品牌报告导出。
@@ -62,7 +64,7 @@
 
 ## 6. Kaggle Writeup 粘贴与提交前最后自检
 
-- [ ] 将 `submission/KAGGLE_WRITEUP.md` 中 4 个占位符全部替换为真实链接：Live Demo、GitHub、Public Kaggle Notebook、YouTube。同时替换视频结尾卡中的占位符。
+- [ ] `submission/KAGGLE_WRITEUP.md` 已填入 Live Demo、GitHub 和 Kaggle Notebook 链接；剩余 `[YOUTUBE_VIDEO_URL]` 待替换为真实 YouTube 链接。同时检查并替换视频结尾卡中的占位符。
 - [ ] 替换链接后重新统计词数，确认 **不超过 1,500 词**；粘贴到 Kaggle 编辑器后，以页面最终显示的词数为准再核对。
 - [ ] 核对强制内容：谁付钱；资金如何到达 PetFinder.my、救助站或独立救助人；哪些支付和赞助环节为模拟；Notebook 中模型如何验证；每 1,000 名月活跃用户每月的托管与推理成本，以及与预期筹款额的对比。
 - [ ] 核对成本表未计入项已说明：支付手续费、域名、人工审核和未来服务端成本。
