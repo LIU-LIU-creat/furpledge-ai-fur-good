@@ -13,7 +13,7 @@
 | Live Demo | https://liu-liu-creat.github.io/furpledge-ai-fur-good/ |
 | GitHub | https://github.com/LIU-LIU-creat/furpledge-ai-fur-good |
 | Public Kaggle Notebook | https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model |
-| YouTube（`[YOUTUBE_VIDEO_URL]`） | 待填写 |
+| YouTube（`[YOUTUBE_VIDEO_URL]`） | https://youtu.be/f688PP-cl-w（已公开，2:24，检查无问题） |
 
 已确认 GitHub 仓库、Live Demo 首页及照片模型可匿名访问（HTTP 200）。Kaggle Notebook 当前匿名访问返回 HTTP 404，提交前仍需确认其已设为公开。
 
@@ -64,7 +64,7 @@
 
 ## 6. Kaggle Writeup 粘贴与提交前最后自检
 
-- [ ] `submission/KAGGLE_WRITEUP.md` 已填入 Live Demo、GitHub 和 Kaggle Notebook 链接；剩余 `[YOUTUBE_VIDEO_URL]` 待替换为真实 YouTube 链接。同时检查并替换视频结尾卡中的占位符。
+- [ ] `submission/KAGGLE_WRITEUP.md` 已填入 Live Demo、GitHub 和 Kaggle Notebook 链接；YouTube 演示视频链接已填入（https://youtu.be/f688PP-cl-w）。同时检查并替换视频结尾卡中的占位符。
 - [ ] 替换链接后重新统计词数，确认 **不超过 1,500 词**；粘贴到 Kaggle 编辑器后，以页面最终显示的词数为准再核对。
 - [ ] 核对强制内容：谁付钱；资金如何到达 PetFinder.my、救助站或独立救助人；哪些支付和赞助环节为模拟；Notebook 中模型如何验证；每 1,000 名月活跃用户每月的托管与推理成本，以及与预期筹款额的对比。
 - [ ] 核对成本表未计入项已说明：支付手续费、域名、人工审核和未来服务端成本。

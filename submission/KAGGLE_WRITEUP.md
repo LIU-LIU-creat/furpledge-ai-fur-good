@@ -95,4 +95,4 @@ Excluded: payment processing fees, domain registration, human moderation, and fu
 **Live Demo:** https://liu-liu-creat.github.io/furpledge-ai-fur-good/  
 **GitHub:** https://github.com/LIU-LIU-creat/furpledge-ai-fur-good  
 **Public Kaggle Notebook:** https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model  
-**YouTube video:** [YOUTUBE_VIDEO_URL]
+**YouTube video:** https://youtu.be/f688PP-cl-w
