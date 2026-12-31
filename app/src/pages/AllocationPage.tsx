@@ -4,7 +4,7 @@ import { allocatePool, computeBurden } from '../lib/burden'
 import { buildPetFromInput, donate, petFunded, rankedPets, type NewPetInput } from '../lib/store'
 import type { AppState, HealthCode, Pet, TriState } from '../types'
 import { Badge, PetAvatar, Progress, SectionTitle, SyntheticBadge, rm } from '../components/ui'
-import { LongStayCard } from '../components/ModelCard'
+import { LongStayCard, PhotoModeToggle } from '../components/ModelCard'
 import { LONGSTAY } from '../lib/longstay'
 import { analyzeImage, fileToDataUrl } from '../lib/vision'
 
@@ -365,7 +365,7 @@ function AddPetForm({ onAdd }: { onAdd: (pet: Pet) => void }) {
                 try {
                   const m = await analyzeImage(await fileToDataUrl(f))
                   set('photoScore', Math.round(m.photo.percentile))
-                  setPhotoMsg(`Model: Pawpularity ${(m.photo.pawpularity * 100).toFixed(1)}, percentile ${Math.round(m.photo.percentile)}`)
+                  setPhotoMsg(`${m.photo.mode === 'clean' ? 'Commercial-Clean model' : 'MobileNetV3 ONNX'}: Pawpularity ${(m.photo.pawpularity * 100).toFixed(1)}, percentile ${Math.round(m.photo.percentile)}`)
                 } catch (err) {
                   setPhotoMsg(err instanceof Error ? err.message : 'Could not analyse this image.')
                 }
@@ -373,6 +373,9 @@ function AddPetForm({ onAdd }: { onAdd: (pet: Pet) => void }) {
             />
           </label>
           {photoMsg && <p className="mt-1 text-[11px] text-stone-500">{photoMsg}</p>}
+          <div className="mt-2">
+            <PhotoModeToggle compact />
+          </div>
         </div>
         <label className="col-span-2 block">
           <span className="label">Rescuer / small shelter (synthetic)</span>

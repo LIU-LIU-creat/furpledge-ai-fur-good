@@ -1,5 +1,7 @@
 import m from '../data/model_metrics.json'
 import type { PhotoPrediction } from '../lib/photoModel'
+import { CLEAN_MODEL } from '../lib/photoModel'
+import { setPhotoMode, usePhotoMode, type PhotoMode } from '../lib/photoMode'
 
 const pct = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`
 
@@ -26,8 +28,80 @@ export function LongStayCard() {
   )
 }
 
+const MODES: { id: PhotoMode; title: string; sub: string }[] = [
+  { id: 'onnx', title: 'MobileNetV3 ONNX', sub: '5.15 MB · higher accuracy' },
+  { id: 'clean', title: 'Commercial-Clean: Starter Data Only', sub: '~20 KB JSON · 0 external weights' },
+]
+
+/** Switch between the MobileNetV3 ONNX model and the commercial-clean handcrafted model. */
+export function PhotoModeToggle({ compact = false }: { compact?: boolean }) {
+  const mode = usePhotoMode()
+  const c = CLEAN_MODEL.cv
+  const p = m.photo
+  return (
+    <div className="rounded-xl border border-stone-200 bg-white p-3 text-xs text-stone-600" data-testid="photo-mode-toggle">
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-bold text-stone-800">Photo model mode</p>
+        <span
+          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${mode === 'clean' ? 'bg-emerald-100 text-emerald-800' : 'bg-violet-100 text-violet-800'}`}
+          data-testid="photo-mode-badge"
+        >
+          {mode === 'clean' ? 'MIT · starter data only · no ImageNet' : 'Apache-2.0 weights · ImageNet-pretrained'}
+        </span>
+      </div>
+      <div className="mt-2 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Photo model mode">
+        {MODES.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={mode === o.id}
+            data-testid={`photo-mode-${o.id}`}
+            onClick={() => setPhotoMode(o.id)}
+            className={`rounded-lg border px-3 py-2 text-left transition ${mode === o.id ? 'border-teal-600 bg-teal-50 text-teal-900' : 'border-stone-200 hover:bg-stone-50'}`}
+          >
+            <span className="block font-semibold">{o.title}</span>
+            <span className="block text-[11px] text-stone-500">{o.sub}</span>
+          </button>
+        ))}
+      </div>
+      {!compact && (
+        <p className="mt-2" data-testid="photo-mode-metrics">
+          {mode === 'clean' ? (
+            <>
+              Active: <strong>Commercial-Clean</strong> — 105 handcrafted colour, sharpness, composition and layout features + linear heads, trained only on{' '}
+              {c.n.toLocaleString()} starter Pawpularity photos. 5-fold CV RMSE {c.rmse.toFixed(2)}, MAE {c.mae.toFixed(2)}, Spearman {c.spearman.toFixed(3)}, mean 12-flag AUC{' '}
+              {c.mean_label_auc.toFixed(3)}. Runs instantly in plain TypeScript; no model download.
+            </>
+          ) : (
+            <>
+              Active: <strong>MobileNetV3 ONNX</strong> — frozen timm backbone (Apache-2.0; upstream pretraining on ImageNet) + linear heads. 5-fold CV RMSE{' '}
+              {p.rmse.toFixed(2)}, MAE {p.mae.toFixed(2)}, Spearman {p.spearman.toFixed(3)}, mean 12-flag AUC{' '}
+              {(p.labels.reduce((s, l) => s + l.auc, 0) / p.labels.length).toFixed(3)}.
+            </>
+          )}
+        </p>
+      )}
+      <p className="mt-1 text-[11px] text-stone-500">The mode applies to the next photo you analyse.</p>
+    </div>
+  )
+}
+
 export function PhotoCard() {
   const p = m.photo
+  const mode = usePhotoMode()
+  if (mode === 'clean') {
+    const c = CLEAN_MODEL.cv
+    return (
+      <div className="rounded-xl bg-emerald-50/70 p-3 text-xs leading-relaxed text-stone-600" data-testid="photo-card">
+        <p className="font-bold text-stone-800">Photo model · Commercial-Clean (handcrafted features, starter data only)</p>
+        <p className="mt-1">
+          Ridge + 12 L2-logistic heads on 105 browser-reproducible handcrafted features, trained on {c.n.toLocaleString()} PetFinder.my Pawpularity photos with zero external weights.
+          5-fold CV RMSE {c.rmse.toFixed(2)} (mean baseline {p.heuristic ? '20.59' : ''}), Spearman {c.spearman.toFixed(3)}. Mean composition-label AUC {c.mean_label_auc.toFixed(3)}.
+        </p>
+      </div>
+    )
+  }
   return (
     <div className="rounded-xl bg-violet-50/60 p-3 text-xs leading-relaxed text-stone-600" data-testid="photo-card">
       <p className="font-bold text-stone-800">Photo model · {p.backbone}</p>
@@ -63,7 +137,11 @@ export function PhotoReadout({ p }: { p: PhotoPrediction }) {
       <Metric k="Predicted Pawpularity" v={`${(p.pawpularity * 100).toFixed(1)}/100`} />
       <Metric k="Appeal percentile" v={`${Math.round(p.percentile)} / 100`} />
       <Metric k="Inference" v={`${Math.round(p.ms)} ms`} />
-      <p className="col-span-3 text-stone-500">Dog/cat hint from the ImageNet head: {pct(p.petProb, 0)} (informational only, not used to block).</p>
+      {p.petProb === null ? (
+        <p className="col-span-3 text-stone-500" data-testid="photo-mode-used">Mode: Commercial-Clean (starter data only, no ImageNet weights) · plain TypeScript inference.</p>
+      ) : (
+        <p className="col-span-3 text-stone-500" data-testid="photo-mode-used">Mode: MobileNetV3 ONNX · dog/cat hint from the ImageNet head: {pct(p.petProb, 0)} (informational only, not used to block).</p>
+      )}
     </div>
   )
 }

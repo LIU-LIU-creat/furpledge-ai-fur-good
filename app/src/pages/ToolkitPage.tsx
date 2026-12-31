@@ -3,7 +3,7 @@ import { generateCopy, LANG_LABEL, type Lang } from '../lib/copy'
 import { DEMO_SAMPLES } from '../lib/samples'
 import { computeBurden } from '../lib/burden'
 import { analyzeImage, fileToDataUrl, labelScore, type ImageMetrics } from '../lib/vision'
-import { PhotoCard, PhotoReadout } from '../components/ModelCard'
+import { PhotoCard, PhotoModeToggle, PhotoReadout } from '../components/ModelCard'
 import type { AppState } from '../types'
 import { Badge, CopyButton, PetAvatar, Progress, ScoreBar, SectionTitle, SyntheticBadge, rm } from '../components/ui'
 
@@ -163,7 +163,8 @@ export default function ToolkitPage({ state }: Props) {
             </div>
           )}
           {diag && <p className="mt-3 text-xs text-stone-500">Bars show where this photo sits relative to training photos for each composition attribute. In the training data these attributes are only weakly linked to the Pawpularity score, so treat the tips as framing guidance.</p>}
-          <div className="mt-4">
+          <div className="mt-4 space-y-2">
+            <PhotoModeToggle />
             <PhotoCard />
           </div>
         </div>

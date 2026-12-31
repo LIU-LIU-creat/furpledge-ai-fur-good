@@ -76,3 +76,15 @@
 - [ ] 预览整篇 Writeup，清除所有残留占位符（搜索 `_URL]`），确认表格和视频显示正常。
 - [ ] 用无痕窗口逐一打开全部链接。
 - [ ] 在截止前点击 **正式提交**，并确认页面显示已提交。截止前仍可撤回、修改和重新提交。
+
+### 2026-12-30 Kaggle Notebook 第 2 版核验记录
+- 公开页状态：`https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model` 已对外公开可访问（HTTP 200），但 **Version 2 运行失败（534.0s）**。
+- 失败定位：`In [11]`（即本地 Cell 16）报错 `ModuleNotFoundError: No module named 'onnxruntime'`，导致后 7 个单元（照片质量模型、防刷重图基准、后 3 张图和 `photo_model.onnx`/`metrics_summary.json` 导出）未执行。
+- 已完成部分验证：前 10 个单元零报错，产出 2 张长滞留模型图表和 `longstay_model.json`（368.13 kB，导出最大误差 `0.0`），云端实跑 compact LightGBM 指标：`ROC-AUC 0.7488`、`PR-AUC 0.5275`、`Brier 0.1697`、`Top-20% Lift 2.0095×`（与本地 0.747/0.530/0.1697/2.03× 高度一致）。
+- 本地已修复：`notebooks/furpledge_modeling.ipynb` 的 Cell 16 已加入 `onnx`/`onnxruntime` 缺失自动安装逻辑（仅缺失时 `pip install -q`），待用户确认后即可上传 Kaggle 跑 **Version 3** 跑绿并同步推送 GitHub。
+
+### 2026-12-30 Kaggle Notebook 第 3 版全量跑绿 & 商用无争议模式上线记录
+- **Kaggle Notebook Version 3（Public）**：`https://www.kaggle.com/code/tengjunliu2026/furpledge-low-cost-on-device-ai-fundraising-model` 全量 19 个代码单元（共 29 个单元）零报错跑绿（耗时 980.5s / 16m 20s，Internet ON，Public）。
+  - 5/5 张内嵌图全部正常渲染；Output 共 12 个文件（5.91 MB），含 `longstay_model.json`（368.13 kB）、`photo_model.onnx`（5.15 MB）、`photo_handcrafted_model.json`（20.03 kB）、`metrics_summary.json` 及 5 张图。
+  - 云端实跑指标：Long-Stay compact LightGBM `ROC-AUC 0.7488 / PR-AUC 0.5275 / Brier 0.1697 / Top-20% Lift 2.01×`；MobileNetV3 ONNX `RMSE 19.28 / 12-label AUC 0.845`；商用无争议手工特征模型 `RMSE 20.52 / 12-label AUC 0.737`（Python vs Chrome 最大误差 `6.04e-13`）；防刷重图 `mean TPR 99.9% / FPR 0.006%`。
+- **YouTube 自定义封面与简介外链核查**：已查清 Studio 权限要求——自定义封面（`cover-16x9.png`）需开启中级功能（手机短信验证）；简介外链可点击需开启高级功能（中级功能 + 视频自拍验证/有效证件/频道历史三选一）。等待用户确认是否推进验证。

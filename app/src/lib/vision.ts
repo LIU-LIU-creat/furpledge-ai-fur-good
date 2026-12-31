@@ -1,7 +1,7 @@
 import type { CheckScores } from '../types'
 import metricsCfg from '../data/model_metrics.json'
 import { centerCrop, hashRaster, readRaster, type HashSet } from './pixels'
-import { labelProb, predictPhoto, type PhotoPrediction } from './photoModel'
+import { CLEAN_MODEL, labelProb, predictPhoto, type PhotoPrediction } from './photoModel'
 
 /**
  * Client-side photo analysis.
@@ -305,7 +305,9 @@ export function resolutionScore(m: ImageMetrics): number {
 
 /** How far a label probability sits above/below its typical range, mapped to 0-100. */
 export function labelScore(p: PhotoPrediction, name: string): number {
-  const cfg = metricsCfg.photo.labels.find((l) => l.name === name)!
+  // Percentile anchors come from the active model's own out-of-fold predictions.
+  const table = p.mode === 'clean' ? CLEAN_MODEL.labels : metricsCfg.photo.labels
+  const cfg = table.find((l) => l.name === name)!
   const prob = labelProb(p, name)
   const q = cfg.q // 10, 25, 50, 75, 90th percentiles of out-of-fold predictions
   const pts = [10, 25, 50, 75, 90]
@@ -360,9 +362,10 @@ export const modelEngine: VisionEngine = {
     if (labelProb(p, 'Near') < 0.5) notes.push('Model hint: your pet looks far away. Move closer.')
     if (Math.min(m.width, m.height) < 240) notes.push('Low resolution: upload the original photo instead of a thumbnail.')
     if (notes.length === 0) notes.push('Sharp, well exposed and nicely framed.')
+    const clean = m.photo.mode === 'clean'
     return {
-      engineId: this.id,
-      engineLabel: this.label,
+      engineId: clean ? 'pawpularity-handcrafted-clean-v2' : this.id,
+      engineLabel: clean ? 'Commercial-Clean photo model (105 handcrafted features, starter data only)' : this.label,
       isHeuristic: false,
       scores: { sharpness, exposure, contrast, composition, resolution, challengeFit: fit, overall },
       qualityPass: overall >= minQuality && Math.min(m.width, m.height) >= 200,

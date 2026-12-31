@@ -28,9 +28,9 @@ Models were trained on official PetFinder.my starter data; results are out-of-fo
 |---|---:|---:|---:|
 | L2 logistic (structured) | 0.727 | 0.506 | 0.1748 |
 | LightGBM, including Google sentiment | 0.748 | 0.533 | 0.1695 |
-| **LightGBM compact (deployed)** | **0.747** | **0.530** | **0.1697** |
+| **LightGBM compact (deployed, Kaggle V3)** | **0.749** | **0.527** | **0.1697** |
 
-The top 20% of listings have a 56.8% long-stay rate (**2.03× lift**). Mean predictions are close for dogs and cats, but injured or sick pets are under-predicted (33.6% vs. 35.9% observed), and AUC drops to 0.690 for ages 5–24 months. Nested Platt scaling did not improve Brier score and was not applied. A separate waiting-time estimate has MAE 37.1 days versus 41.0 for the mean.
+The top 20% of listings have a 56.3% long-stay rate (**2.01× lift** on Kaggle Version 3; 2.03× locally). Mean predictions are close for dogs and cats, but injured or sick pets are under-predicted (33.6% vs. 35.9% observed), and AUC drops to 0.690 for ages 5–24 months. Nested Platt scaling did not improve Brier score and was not applied. A separate waiting-time estimate has MAE 37.1 days versus 41.0 for the mean.
 
 The Care Burden Score combines predicted risk with health, age, unfunded medical costs, missing preventive care and low photo visibility; care weights are design assumptions, not fitted values. The pool is split proportionally to burden^1.35, giving greater weight to animals with higher care burdens.
 
@@ -45,7 +45,7 @@ The Care Burden Score combines predicted risk with health, age, unfunded medical
 
 The RMSE reduction over the heuristic has a 95% bootstrap interval of 1.12–1.48. Mean AUC over 12 labels is 0.845 versus 0.740 for handcrafted features. Pawpularity is noisy, predictions shrink toward the mean, and the rare Action label is weakest (AUC 0.654), so photo scores serve as guidance. The cat/dog probability is informational only.
 
-**Licensing.** The backbone, timm/mobilenetv3_small_100.lamb_in1k, is Apache-2.0 but was pretrained on ImageNet-1k, whose original terms restrict use to non-commercial research and education. If organizers or commercial deployment require avoiding these upstream terms, we can switch to the handcrafted-feature GBDT trained only on starter data. We will seek organizer confirmation before commercial use.
+**Licensing & Commercial-Clean Mode.** The default backbone (`timm/mobilenetv3_small_100.lamb_in1k`, Apache-2.0) was pretrained on ImageNet-1k (non-commercial research terms). To eliminate any licensing ambiguity, the live app ships an in-UI **Commercial-Clean Mode (Starter Data Only)** toggle backed by a 20 KB browser-reproducible handcrafted model (`photo_handcrafted_model.json`, 105 features, zero external weights, Python-vs-Chrome max diff `6.0e-13`; 5-fold CV RMSE 20.52, MAE 15.38, Spearman 0.075, 12-label mean AUC 0.737). While weaker than MobileNetV3 on Pawpularity RMSE (20.52 vs. 19.28), it gives shelters an instant, 100% competition-data-only commercial option.
 
 Both models reflect historical correlations, not causal effects of funding. The accompanying Kaggle Notebook reproduces training, validation and export with a fixed seed; the same exported weights run in the demo.
 

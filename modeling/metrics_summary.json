@@ -525,6 +525,37 @@
     0.08797864088121238,
     0.1641432869125465
    ]
+  },
+  "handcrafted_browser": {
+   "cv": "KFold(5, shuffle, seed 42)",
+   "n": 9912,
+   "n_features": 105,
+   "feature_image": 128,
+   "model": "Ridge (Pawpularity) + 12 x L2 LogisticRegression (composition flags) on handcrafted features",
+   "ridge_alpha": 1000.0,
+   "logistic_C": 1.0,
+   "external_weights": false,
+   "training_data": "competition starter Pawpularity photos only",
+   "rmse": 20.522695795750153,
+   "mae": 15.384866759145453,
+   "spearman": 0.07508914010979711,
+   "mean_label_auc": 0.7370914931003774,
+   "label_auc": {
+    "Subject Focus": 0.8010055240585093,
+    "Eyes": 0.6126938256424898,
+    "Face": 0.6221536661539615,
+    "Near": 0.7954201971855988,
+    "Action": 0.577679371931894,
+    "Accessory": 0.6812570861678005,
+    "Group": 0.6894517727406664,
+    "Collage": 0.9731951133205599,
+    "Human": 0.7588469317145837,
+    "Occlusion": 0.7436329118944667,
+    "Info": 0.8753298212595837,
+    "Blur": 0.7144316951344131
+   },
+   "export": "photo_handcrafted_model.json",
+   "export_bytes": 20026
   }
  },
  "duplicate": {

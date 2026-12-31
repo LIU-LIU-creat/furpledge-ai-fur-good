@@ -2,6 +2,9 @@ import metrics from '../data/model_metrics.json'
 import { boxResize, type Raster } from './pixels'
 import { percentile } from './longstay'
 import type { InferenceSession } from 'onnxruntime-web'
+import { getPhotoMode, type PhotoMode } from './photoMode'
+import hc from '../data/photo_handcrafted_model.json'
+import { handcraftedFeatures } from './handcrafted'
 
 /**
  * Photo appeal + composition model: frozen MobileNetV3-Small backbone (Apache-2.0)
@@ -17,9 +20,12 @@ export interface PhotoPrediction {
   /** Percentile of this prediction among out-of-fold training predictions. */
   percentile: number
   labels: { name: string; prob: number; auc: number; prevalence: number; delta: number; level: 'low' | 'typical' | 'high' }[]
-  petProb: number
+  /** ImageNet dog/cat probability; null in Commercial-Clean mode (no ImageNet head). */
+  petProb: number | null
   raw: number[]
   ms: number
+  /** Which model produced this prediction. */
+  mode: PhotoMode
 }
 
 let sessionPromise: Promise<{ session: InferenceSession; ort: typeof import('onnxruntime-web') }> | null = null
@@ -45,7 +51,8 @@ function loadSession() {
   return sessionPromise
 }
 
-export async function predictPhoto(src: Raster): Promise<PhotoPrediction> {
+export async function predictPhoto(src: Raster, mode: PhotoMode = getPhotoMode()): Promise<PhotoPrediction> {
+  if (mode === 'clean') return predictPhotoClean(src)
   const { session, ort } = await loadSession()
   const t0 = performance.now()
   const S = metrics.photo.inputSize
@@ -71,6 +78,40 @@ export async function predictPhoto(src: Raster): Promise<PhotoPrediction> {
     petProb: raw[13],
     raw,
     ms,
+    mode: 'onnx',
+  }
+}
+
+export const CLEAN_MODEL = hc
+
+/**
+ * Commercial-Clean mode: 105 handcrafted features (identical to the notebook) +
+ * Ridge (Pawpularity) and 12 L2-logistic heads, trained only on the starter Pawpularity photos.
+ */
+export function predictPhotoClean(src: Raster): PhotoPrediction {
+  const t0 = performance.now()
+  const { names, values } = handcraftedFeatures(src)
+  if (names.length !== hc.features.length || names.some((n, i) => n !== hc.features[i])) {
+    throw new Error('Handcrafted feature layout does not match the exported model.')
+  }
+  const raw = hc.weights.map((w, k) => {
+    let z = hc.bias[k]
+    for (let i = 0; i < w.length; i++) z += w[i] * values[i]
+    return k === 0 ? z : 1 / (1 + Math.exp(-z))
+  })
+  const ms = performance.now() - t0
+  return {
+    pawpularity: raw[0],
+    percentile: percentile(hc.scoreQuantiles, raw[0]),
+    labels: hc.labels.map((l, i) => {
+      const prob = raw[1 + i]
+      const level = prob < l.q[1] ? 'low' : prob > l.q[3] ? 'high' : 'typical'
+      return { name: l.name, prob, auc: l.auc, prevalence: l.prevalence, delta: l.delta, level }
+    }),
+    petProb: null,
+    raw,
+    ms,
+    mode: 'clean',
   }
 }
 

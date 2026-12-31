@@ -5,7 +5,7 @@ import { CHALLENGES, analyzeImage, fileToDataUrl, getVisionEngine, thumbnail, ty
 import { renderShareCard, shareText, type CardData } from '../lib/card'
 import type { AppState, CheckLog, CheckStatus } from '../types'
 import { Badge, CopyButton, ScoreBar, SectionTitle, SyntheticBadge, rm } from '../components/ui'
-import { DuplicateCard, PhotoCard, PhotoReadout } from '../components/ModelCard'
+import { DuplicateCard, PhotoCard, PhotoModeToggle, PhotoReadout } from '../components/ModelCard'
 
 interface Props {
   state: AppState
@@ -328,6 +328,7 @@ export default function ChallengePage({ state, commit }: Props) {
               </div>
             )}
             <div className="mt-4 space-y-2">
+              <PhotoModeToggle />
               <PhotoCard />
               <DuplicateCard />
             </div>
